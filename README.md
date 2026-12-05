@@ -49,10 +49,10 @@
 ### المميزات بالصور
 
 <table>
-<tr><td width="50%"><img src="docs/features/ar-wide-01-library.jpg" alt="المكتبة"></td><td width="50%"><img src="docs/features/ar-wide-02-classify.jpg" alt="التصنيف"></td></tr>
-<tr><td width="50%"><img src="docs/features/ar-wide-03-opentype.jpg" alt="أوبن تايب"></td><td width="50%"><img src="docs/features/ar-wide-04-variable.jpg" alt="الخطوط المتغيرة"></td></tr>
-<tr><td width="50%"><img src="docs/features/ar-wide-05-radar.jpg" alt="رادار الخطوط"></td><td width="50%"><img src="docs/features/ar-wide-06-organize.jpg" alt="التنظيم"></td></tr>
-<tr><td width="50%"><img src="docs/features/ar-wide-07-discover.jpg" alt="اكتشف"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-01-library.jpg" alt="المكتبة"></td><td width="50%"><img src="docs/features/ar-wide-02-activate.jpg" alt="التفعيل"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-03-classify.jpg" alt="التصنيف"></td><td width="50%"><img src="docs/features/ar-wide-04-opentype.jpg" alt="أوبن تايب"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-05-variable.jpg" alt="الخطوط المتغيرة"></td><td width="50%"><img src="docs/features/ar-wide-06-paragraph.jpg" alt="الفقرة"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-07-radar.jpg" alt="رادار الخطوط"></td><td width="50%"><img src="docs/features/ar-wide-08-discover.jpg" alt="اكتشف"></td></tr>
 </table>
 
 ### التثبيت
@@ -102,10 +102,10 @@ Artillo Fonts gathers all your fonts into one tidy library, previews them in rea
 ### Features at a glance
 
 <table>
-<tr><td width="50%"><img src="docs/features/en-wide-01-library.jpg" alt="Library"></td><td width="50%"><img src="docs/features/en-wide-02-classify.jpg" alt="Classification"></td></tr>
-<tr><td width="50%"><img src="docs/features/en-wide-03-opentype.jpg" alt="OpenType"></td><td width="50%"><img src="docs/features/en-wide-04-variable.jpg" alt="Variable fonts"></td></tr>
-<tr><td width="50%"><img src="docs/features/en-wide-05-radar.jpg" alt="Font Radar"></td><td width="50%"><img src="docs/features/en-wide-06-organize.jpg" alt="Organize"></td></tr>
-<tr><td width="50%"><img src="docs/features/en-wide-07-discover.jpg" alt="Discover"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-01-library.jpg" alt="Library"></td><td width="50%"><img src="docs/features/en-wide-02-activate.jpg" alt="Activation"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-03-classify.jpg" alt="Classification"></td><td width="50%"><img src="docs/features/en-wide-04-opentype.jpg" alt="OpenType"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-05-variable.jpg" alt="Variable fonts"></td><td width="50%"><img src="docs/features/en-wide-06-paragraph.jpg" alt="Paragraph"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-07-radar.jpg" alt="Font Radar"></td><td width="50%"><img src="docs/features/en-wide-08-discover.jpg" alt="Discover"></td></tr>
 </table>
 
 ### Install
