@@ -8,7 +8,7 @@
 
 Latest version / آخر إصدار: **<!-- version -->v1.5.0<!-- /version -->**
 
-### [⬇ Download / تحميل](https://github.com/artillostudio/artillo-fonts-releases/releases/latest)
+### [⬇ Download / تحميل](https://github.com/artillostudio/Artillo-Fonts/releases/latest)
 
 macOS (Apple silicon & Intel) · Windows 10/11
 

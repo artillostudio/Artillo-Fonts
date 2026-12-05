@@ -1,6 +1,6 @@
 # Builds and publishes Artillo Fonts.
 #
-# The source code lives in the private repo artillostudio/artillo-fonts. This
+# The source code lives in the private repo artillostudio/artillo-fonts-source. This
 # public repo only holds the finished installers. Every 6 hours (or when you
 # press "Run workflow"), this checks the version in the private code; when that
 # version has no release here yet, it builds macOS + Windows, signs the update
@@ -8,7 +8,7 @@
 # the newest release and update themselves.
 #
 # Secrets (Settings › Secrets and variables › Actions):
-#   SOURCE_DEPLOY_KEY          read-only deploy key of artillostudio/artillo-fonts
+#   SOURCE_DEPLOY_KEY          read-only deploy key of artillostudio/artillo-fonts-source
 #   TAURI_SIGNING_PRIVATE_KEY  the update signing key (artillo-fonts-updater.key)
 name: Build and release
 
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: artillostudio/artillo-fonts
+          repository: artillostudio/artillo-fonts-source
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           path: src
       - id: v
@@ -67,7 +67,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: artillostudio/artillo-fonts
+          repository: artillostudio/artillo-fonts-source
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
 
       - uses: actions/setup-node@v4
@@ -97,7 +97,7 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
         with:
           owner: artillostudio
-          repo: artillo-fonts-releases
+          repo: Artillo-Fonts
           tagName: v__VERSION__
           releaseName: Artillo Fonts v__VERSION__
           releaseBody: ${{ steps.notes.outputs.body }}
