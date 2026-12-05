@@ -7,7 +7,7 @@
 **مدير الخطوط المصمَّم للمصمم العربي**<br>
 **The font manager built for Arabic designers**
 
-<b><!-- version -->v1.5.0<!-- /version --></b> · macOS &amp; Windows · by <a href="https://artillostudio.com">Artillo Studio</a>
+<b><!-- version -->v1.5.1<!-- /version --></b> · macOS &amp; Windows · by <a href="https://artillostudio.com">Artillo Studio</a>
 
 ### [⬇&nbsp; تحميل البرنامج / Download](https://github.com/artillostudio/Artillo-Fonts/releases/latest)
 
