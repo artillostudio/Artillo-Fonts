@@ -1,0 +1,127 @@
+# Builds and publishes Artillo Fonts.
+#
+# The source code lives in the private repo artillostudio/artillo-fonts. This
+# public repo only holds the finished installers. Every 6 hours (or when you
+# press "Run workflow"), this checks the version in the private code; when that
+# version has no release here yet, it builds macOS + Windows, signs the update
+# packages and publishes a release. The installed apps read latest.json from
+# the newest release and update themselves.
+#
+# Secrets (Settings › Secrets and variables › Actions):
+#   SOURCE_DEPLOY_KEY          read-only deploy key of artillostudio/artillo-fonts
+#   TAURI_SIGNING_PRIVATE_KEY  the update signing key (artillo-fonts-updater.key)
+name: Build and release
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: artillostudio/artillo-fonts
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+          path: src
+      - id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(node -p "require('./src/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "v$version is already released"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "New version v$version: building"
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: --target universal-apple-darwin
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+          - platform: windows-latest
+            args: ""
+            rust_targets: ""
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: artillostudio/artillo-fonts
+          ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+
+      - run: npm ci
+
+      - name: Release notes
+        id: notes
+        shell: bash
+        run: |
+          {
+            echo "body<<NOTES_END"
+            node scripts/release-notes.mjs
+            echo "NOTES_END"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        with:
+          owner: artillostudio
+          repo: artillo-fonts-releases
+          tagName: v__VERSION__
+          releaseName: Artillo Fonts v__VERSION__
+          releaseBody: ${{ steps.notes.outputs.body }}
+          releaseDraft: true
+          prerelease: false
+          updaterJsonPreferNsis: true
+          args: ${{ matrix.args }}
+
+  publish:
+    # both systems built: make the release public so the apps see it
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.check.outputs.version }}
+        run: |
+          gh release edit "v$V" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          # the README shows the newest version (this also keeps the scheduled check alive)
+          sed -i -E "s/(<!-- version -->)[^<]*(<!-- \/version -->)/\1v$V\2/g" README.md
+          if ! git diff --quiet; then
+            git config user.name "Artillo Release Bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -am "Artillo Fonts v$V"
+            git push
+          fi
