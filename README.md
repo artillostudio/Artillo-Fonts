@@ -11,7 +11,7 @@
 
 ### [⬇&nbsp; تحميل البرنامج / Download](https://github.com/artillostudio/Artillo-Fonts/releases/latest)
 
-<img src="docs/library.jpg" width="900" alt="Artillo Fonts library">
+<img src="docs/features/en-github-banner.jpg" width="900" alt="Artillo Fonts">
 
 [العربية](#العربية) · [English](#english)
 
@@ -22,6 +22,8 @@
 <div dir="rtl" align="right">
 
 ## العربية
+
+<img src="docs/features/ar-github-banner.jpg" width="900" alt="آرتيلو فونتس">
 
 ### ما هو Artillo Fonts؟
 برنامج يجمع كل خطوطك في مكتبة واحدة مرتّبة، ويعرضها لك بالعربي الحقيقي بالكشيدة والتشكيل، ويفعّل أي خط لكل برامج التصميم بضغطة واحدة من غير ما تثبّته في النظام. صُمّم من أول يوم علشان المصمم العربي اللي عنده مئات الخطوط العربية واللاتينية ومحتاج يلاقي الخط المناسب بسرعة.
@@ -44,9 +46,14 @@
 | 🔄 **تحديثات تلقائية** | البرنامج يحدّث نفسه مكان النسخة القديمة ومكتبتك وإعداداتك زي ما هي. |
 | 🌗 **واجهة عربي وإنجليزي** | ثلاث ثيمات (داكن وفاتح وحجري)، وتكبير وتصغير للواجهة. |
 
-<div align="center">
-<img src="docs/opentype.jpg" width="900" alt="صفحة OpenType">
-</div>
+### المميزات بالصور
+
+<table>
+<tr><td width="50%"><img src="docs/features/ar-wide-01-library.jpg" alt="المكتبة"></td><td width="50%"><img src="docs/features/ar-wide-02-classify.jpg" alt="التصنيف"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-03-opentype.jpg" alt="أوبن تايب"></td><td width="50%"><img src="docs/features/ar-wide-04-variable.jpg" alt="الخطوط المتغيرة"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-05-radar.jpg" alt="رادار الخطوط"></td><td width="50%"><img src="docs/features/ar-wide-06-organize.jpg" alt="التنظيم"></td></tr>
+<tr><td width="50%"><img src="docs/features/ar-wide-07-discover.jpg" alt="اكتشف"></td></tr>
+</table>
 
 ### التثبيت
 
@@ -91,6 +98,15 @@ Artillo Fonts gathers all your fonts into one tidy library, previews them in rea
 | ☁️ **Backup** | A copy of your library and settings on Google Drive, ready on any new computer. |
 | 🔄 **Automatic updates** | The app updates itself in place; your library and settings stay as they are. |
 | 🌗 **Arabic and English interface** | Three themes (Ink, Paper, Stone) and an adjustable interface size. |
+
+### Features at a glance
+
+<table>
+<tr><td width="50%"><img src="docs/features/en-wide-01-library.jpg" alt="Library"></td><td width="50%"><img src="docs/features/en-wide-02-classify.jpg" alt="Classification"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-03-opentype.jpg" alt="OpenType"></td><td width="50%"><img src="docs/features/en-wide-04-variable.jpg" alt="Variable fonts"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-05-radar.jpg" alt="Font Radar"></td><td width="50%"><img src="docs/features/en-wide-06-organize.jpg" alt="Organize"></td></tr>
+<tr><td width="50%"><img src="docs/features/en-wide-07-discover.jpg" alt="Discover"></td></tr>
+</table>
 
 ### Install
 
